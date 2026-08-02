@@ -1,0 +1,8 @@
+{
+  "name": "THE DAILY PULSE",
+  "description": "News That Matters. Stories That Move You. Automated real-time worldwide news portal with live updates, breaking news, regional feeds, markets, sports scores, tech, and AI summaries.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

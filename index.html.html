@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE DAILY PULSE — Complete Standalone Single-File News Portal</title>
+  
+  <!-- Embedded Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- ==========================================
+       EMBEDDED CSS STYLES
+       ========================================== -->
+  <style>
+    /* CSS Variables & Reset */
+    :root {
+      --bg-primary: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-hover: #f1f5f9;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent-red: #dc2626;
+      --accent-red-hover: #b91c1c;
+      --accent-blue: #2563eb;
+      --accent-amber: #d97706;
+      --accent-emerald: #059669;
+      --accent-indigo: #4f46e5;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+      --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+      --radius: 12px;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Merriweather', Georgia, serif;
+    }
+
+    /* Dark Theme Variables */
+    body.dark-mode {
+      --bg-primary: #020617;
+      --bg-surface: #0f172a;
+      --bg-card: #0f172a;
+      --bg-hover: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: #1e293b;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+      --shadow-md: 0 4px 6px rgba(0,0,0,0.5);
+      --shadow-lg: 0 10px 25px rgba(0,0,0,0.7);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      line-height: 1.5;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .font-serif {
+      font-family: var(--font-serif);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* Layout Constraints */
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Top Utility Bar */
+    .utility-bar {
+      background-color: #090d16;
+      color: #94a3b8;
+      font-size: 12px;
+      padding: 8px 16px;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .utility-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .live-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #ef4444;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #ef4444;
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+
+    /* Header & Branding */
+    header {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      padding: 20px 0;
+      transition: background-color 0.3s ease;
+    }
+
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-box {
+      width: 42px;
+      height: 42px;
+      background-color: var(--accent-red);
+      color: #ffffff;
+      font-family: var(--font-serif);
+      font-weight: 900;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+
+    .brand-tagline {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+    }
+
+    .btn:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .btn-red {
+      background-color: var(--accent-red);
+      color: #ffffff;
+      border-color: var(--accent-red);
+    }
+
+    .btn-red:hover {
+      background-color: var(--accent-red-hover);
+    }
+
+    /* Navigation Bar */
+    nav {
+      background-color: var(--bg-surface);
+      border-bottom: 2px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      transition: background-color 0.3s ease;
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding: 8px 0;
+      scrollbar-width: none;
+    }
+
+    .nav-list::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-item {
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .nav-item:hover, .nav-item.active {
+      color: var(--accent-red);
+      background-color: var(--bg-hover);
+    }
+
+    /* Breaking News Ticker */
+    .ticker-bar {
+      background-color: var(--accent-red);
+      color: #ffffff;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      overflow: hidden;
+    }
+
+    .ticker-badge {
+      background-color: #000000;
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      shrink: 0;
+    }
+
+    .ticker-text {
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    /* Main Grid Layout */
+    main {
+      flex: 1;
+      padding: 32px 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    @media (min-width: 992px) {
+      .hero-grid {
+        grid-template-columns: 2fr 1fr;
+      }
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-red);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: #1e293b;
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover .card-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .badge-category {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background-color: var(--accent-red);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    .card-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .card-title-lg {
+      font-size: 24px;
+    }
+
+    .card-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Category Filter Section */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--accent-red);
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .articles-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .articles-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .articles-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* Modal Styles */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.25s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 800px;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      padding: 32px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-muted);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-hover);
+    }
+
+    .modal-close:hover {
+      color: var(--accent-red);
+    }
+
+    .audio-player-btn {
+      margin-top: 16px;
+      margin-bottom: 20px;
+      background-color: var(--accent-red);
+      color: white;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Newsletter Block */
+    .newsletter-block {
+      background: linear-gradient(135deg, var(--accent-red) 0%, #991b1b 100%);
+      color: #ffffff;
+      padding: 40px 24px;
+      border-radius: 16px;
+      text-align: center;
+      margin: 40px 0;
+    }
+
+    .newsletter-input-group {
+      display: flex;
+      max-width: 480px;
+      margin: 20px auto 0;
+      gap: 8px;
+    }
+
+    .newsletter-input {
+      flex: 1;
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 14px;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #090d16;
+      color: #94a3b8;
+      padding: 48px 0 24px;
+      border-t: 1px solid #1e293b;
+      font-size: 13px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+
+    .footer-title {
+      color: #ffffff;
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #1e293b;
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Utility Bar -->
+  <div class="utility-bar">
+    <div class="container utility-content">
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <span class="live-indicator">
+          <span class="pulse-dot"></span> REALTIME WIRE ACTIVE
+        </span>
+        <span id="date-display">Sunday, August 2, 2026</span>
+        <span style="opacity: 0.6;">•</span>
+        <span>Bureau Desks: Islamabad • Washington D.C. • London • Geneva</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <button onclick="toggleDarkMode()" class="btn" style="padding: 4px 10px; font-size: 11px;">
+          <span id="theme-icon">🌙</span> <span id="theme-text">Dark Mode</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header Section -->
+  <header>
+    <div class="container header-row">
+      <div class="brand-logo">
+        <div class="logo-box">P</div>
+        <div>
+          <h1 class="brand-title">THE DAILY PULSE</h1>
+          <p class="brand-tagline">Verified Global Intelligence & Breaking Desk</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button onclick="openSearchModal()" class="btn">
+          🔍 Search
+        </button>
+        <button onclick="openSavedModal()" class="btn">
+          🔖 Saved (<span id="saved-count">0</span>)
+        </button>
+        <button onclick="triggerFreshNews()" class="btn btn-red">
+          ⚡ Fetch Live Article
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="container">
+      <div class="nav-list" id="category-nav">
+        <button class="nav-item active" onclick="filterCategory('All', this)">All Stories</button>
+        <button class="nav-item" onclick="filterCategory('Pakistan', this)">Pakistan</button>
+        <button class="nav-item" onclick="filterCategory('World', this)">World</button>
+        <button class="nav-item" onclick="filterCategory('Business', this)">Business</button>
+        <button class="nav-item" onclick="filterCategory('Technology', this)">Technology</button>
+        <button class="nav-item" onclick="filterCategory('Sports', this)">Sports</button>
+        <button class="nav-item" onclick="filterCategory('Entertainment', this)">Entertainment</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Breaking Ticker -->
+  <div class="ticker-bar">
+    <span class="ticker-badge">FLASH</span>
+    <div class="ticker-text" id="ticker-content">
+      UN Security Council Convenes Emergency Session in Geneva • State Bank Maintains Policy Rate at 11% • Tech Leaders Unveil Global AI Accord
+    </div>
+  </div>
+
+  <!-- Main Portal Content -->
+  <main>
+    <div class="container">
+      
+      <!-- Top Lead Story & Sidebar Grid -->
+      <div class="hero-grid">
+        <!-- Main Top Featured Story -->
+        <div id="lead-story-container">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Trending Sidebar -->
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div class="section-header" style="border-bottom-color: var(--accent-amber);">
+            <h3 class="section-title" style="font-size: 16px;">🔥 Trending Wire</h3>
+          </div>
+          <div id="trending-list" style="display: flex; flex-direction: column; gap: 12px;">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Articles Grid Section -->
+      <div class="section-header">
+        <h3 class="section-title" id="grid-title">Latest Global Coverage</h3>
+      </div>
+      <div class="articles-grid" id="news-grid">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Newsletter Block -->
+      <div class="newsletter-block">
+        <h3 style="font-family: var(--font-serif); font-size: 28px; font-weight: 900; margin-bottom: 8px;">
+          Stay Ahead With Morning Intelligence
+        </h3>
+        <p style="font-size: 14px; opacity: 0.9;">
+          Receive verified international news, economic forecasts, and policy reports directly in your inbox.
+        </p>
+        <form onsubmit="subscribeNewsletter(event)" class="newsletter-input-group">
+          <input type="email" id="newsletter-email" required placeholder="Enter your email address..." class="newsletter-input">
+          <button type="submit" class="btn" style="background-color: #0f172a; color: white; border: none; padding: 12px 20px;">
+            Subscribe
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Article Reader Modal -->
+  <div class="modal-overlay" id="article-modal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeArticleModal()">✕</button>
+      <div id="article-modal-content">
+        <!-- Content inserted dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="modal-overlay" id="search-modal">
+    <div class="modal-card" style="max-width: 600px;">
+      <button class="modal-close" onclick="closeSearchModal()">✕</button>
+      <h3 style="font-family: var(--font-serif); font-size: 20px; font-weight: 900; margin-bottom: 16px;">
+        Search News Portal
+      </h3>
+      <input type="text" id="search-input" onkeyup="handleSearch()" placeholder="Type to search headlines, topics, or keywords..." style="width: 100%; padding: 12px 16px; border-radius: 8px; border: 1px solid var(--border-color); background-color: var(--bg-primary); color: var(--text-main); font-size: 16px; outline: none; margin-bottom: 16px;">
+      <div id="search-results" style="display: flex; flex-direction: column; gap: 12px; max-height: 400px; overflow-y: auto;">
+        <!-- Filtered results -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Saved Articles Modal -->
+  <div class="modal-overlay" id="saved-modal">
+    <div class="modal-card" style="max-width: 600px;">
+      <button class="modal-close" onclick="closeSavedModal()">✕</button>
+      <h3 style="font-family: var(--font-serif); font-size: 20px; font-weight: 900; margin-bottom: 16px;">
+        🔖 Saved Reading List
+      </h3>
+      <div id="saved-articles-list" style="display: flex; flex-direction: column; gap: 12px;">
+        <!-- Saved items -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom: 12px;">
+            <div class="logo-box" style="width: 32px; height: 32px; font-size: 18px;">P</div>
+            <h2 style="color: #ffffff; font-family: var(--font-serif); font-size: 18px; font-weight: 900;">THE DAILY PULSE</h2>
+          </div>
+          <p style="font-size: 12px; line-height: 1.6;">
+            Independent, real-time news portal bringing verified international reports, financial market metrics, and expert analysis to readers worldwide.
+          </p>
+        </div>
+        <div>
+          <h4 class="footer-title">News Desks</h4>
+          <ul class="footer-links">
+            <li><a href="#" onclick="filterCategory('Pakistan')">Pakistan Desk</a></li>
+            <li><a href="#" onclick="filterCategory('World')">World Coverage</a></li>
+            <li><a href="#" onclick="filterCategory('Business')">Markets & Business</a></li>
+            <li><a href="#" onclick="filterCategory('Technology')">Technology & AI</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Global Bureaus</h4>
+          <ul class="footer-links">
+            <li>🇵🇰 Islamabad</li>
+            <li>🇺🇸 Washington D.C.</li>
+            <li>🇬🇧 London</li>
+            <li>🇪🇺 Geneva</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 THE DAILY PULSE Media Group. All rights reserved.</p>
+        <p>Standalone HTML + CSS + JS Single-File Web Edition</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       EMBEDDED JAVASCRIPT LOGIC
+       ========================================== -->
+  <script>
+    // 1. Initial News Dataset
+    const articlesData = [
+      {
+        id: "art-1",
+        headline: "Global Leaders Reach Landmark Climate Resilience Pact in Geneva",
+        category: "World",
+        summary: "Delegates from over 120 nations signed a historic deal establishing a multi-billion dollar green infrastructure acceleration fund with binding emission targets.",
+        content: [
+          "GENEVA — Following intensive round-the-clock negotiations, diplomatic representatives from 120 countries have finalized a landmark treaty aimed at mobilizing sovereign funding for climate-resilient energy systems.",
+          "The accord establishes an automated funding mechanism designed to accelerate clean energy transition across developing nations, backed by joint guarantees from international financial institutions.",
+          "Chief negotiators emphasized that the treaty includes strict enforcement milestones, ensuring transparent allocation towards solar grid expansion and cross-border environmental disaster response."
+        ],
+        author: "Tariq Mahmood",
+        timeAgo: "20 mins ago",
+        readTime: "4 min read",
+        image: "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&q=80&w=1200",
+        isTopStory: true
+      },
+      {
+        id: "art-2",
+        headline: "Pakistan IT Export Revenue Surges 28% as Digital Tech Parks Expand",
+        category: "Pakistan",
+        summary: "Specialized technology zones and streamlined international payment gateways fuel record quarterly software export figures across Islamabad, Lahore, and Karachi.",
+        content: [
+          "ISLAMABAD — Official state statistics released today indicate a 28% year-on-year increase in software and IT-enabled services exports for the preceding quarter.",
+          "Industry leaders attribute the rapid growth to new regulatory frameworks simplifying international revenue repatriation and expanding freelance incubation centers.",
+          "The Ministry of Information Technology announced plans to launch three additional technology parks next year to support AI research and software engineering startups."
+        ],
+        author: "Zainab Raza",
+        timeAgo: "45 mins ago",
+        readTime: "3 min read",
+        image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&q=80&w=800"
+      },
+      {
+        id: "art-3",
+        headline: "Central Banks Signal Rate Stabilization as Global Inflation Eases",
+        category: "Business",
+        summary: "International monetary authorities report steady core consumer price indexes, prompting equity markets to rally across Asian and European trading desks.",
+        content: [
+          "LONDON/NEW YORK — Sovereign bond yields stabilized today as major central banks signaled an impending pause in monetary tightening cycles following favorable inflation figures.",
+          "Stock benchmarks across Asia and Europe responded positively, with technology and manufacturing equities leading intraday gains.",
+          "Financial analysts predict that predictable interest rate trajectories will reinvigorate cross-border corporate mergers and greenfield investments in the coming quarters."
+        ],
+        author: "Alexander Wright",
+        timeAgo: "1 hour ago",
+        readTime: "5 min read",
+        image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&q=80&w=800"
+      },
+      {
+        id: "art-4",
+        headline: "Next-Generation Quantum Chips Achieve Processing Record in Lab Tests",
+        category: "Technology",
+        summary: "Engineers demonstrate fault-tolerant quantum error correction, paving the way for commercial molecular modeling and supercomputing encryption.",
+        content: [
+          "SAN JOSE — Researchers at leading semiconductor labs have achieved a breakthrough in quantum coherence times, overcoming long-standing decoherence obstacles.",
+          "The milestone allows quantum processors to maintain stability during complex mathematical calculations, significantly boosting algorithmic execution speed.",
+          "Commercial applications in pharmaceutical research, battery chemistry design, and cybersecurity encryption are expected within the next three years."
+        ],
+        author: "Dr. Elena Rostova",
+        timeAgo: "2 hours ago",
+        readTime: "4 min read",
+        image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=800"
+      },
+      {
+        id: "art-5",
+        headline: "National Cricket Squad Prepares for High-Stakes Series Opener",
+        category: "Sports",
+        summary: "Head coach expresses confidence in balanced bowling attack and revamped top-order batting lineup ahead of tomorrow's stadium showdown.",
+        content: [
+          "LAHORE — Pitch preparations have concluded at Gaddafi Stadium as national squad players underwent rigorous final training sessions under floodlights.",
+          "Addressing reporters at the pre-match press briefing, the team captain highlighted squad depth and disciplined fielding as key tactical priorities.",
+          "Ticket sales for the opening fixture reached capacity within hours of release, signaling overwhelming fan enthusiasm."
+        ],
+        author: "Hamza Farooq",
+        timeAgo: "3 hours ago",
+        readTime: "3 min read",
+        image: "https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&q=80&w=800"
+      },
+      {
+        id: "art-6",
+        headline: "International Film Festival Announces World Premiere Schedule",
+        category: "Entertainment",
+        summary: "Acclaimed directors and cinema stars gather for annual festival showcasing groundbreaking independent features and digital animation.",
+        content: [
+          "VENICE — Organizers unveiled the official festival program featuring over 50 premier screenings spanning international documentaries, historical dramas, and sci-fi features.",
+          "Industry panelists will host masterclasses on virtual production techniques and modern cinematic storytelling throughout the ten-day event."
+        ],
+        author: "Sophia Laurent",
+        timeAgo: "4 hours ago",
+        readTime: "3 min read",
+        image: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&q=80&w=800"
+      }
+    ];
+
+    let savedArticleIds = JSON.parse(localStorage.getItem('dp_saved_articles') || '[]');
+    let activeCategory = 'All';
+    let isSpeechPlaying = false;
+
+    // 2. DOM Ready Initialization
+    document.addEventListener('DOMContentLoaded', () => {
+      // Set current date string
+      const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      document.getElementById('date-display').innerText = new Date().toLocaleDateString('en-US', dateOptions);
+
+      // Render Initial State
+      renderLeadStory();
+      renderTrendingSidebar();
+      renderNewsGrid();
+      updateSavedBadge();
+
+      // Restore dark mode if set
+      if (localStorage.getItem('dp_theme') === 'dark') {
+        document.body.classList.add('dark-mode');
+        document.getElementById('theme-icon').innerText = '☀️';
+        document.getElementById('theme-text').innerText = 'Light Mode';
+      }
+    });
+
+    // 3. Theme Toggle
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      localStorage.setItem('dp_theme', isDark ? 'dark' : 'light');
+      document.getElementById('theme-icon').innerText = isDark ? '☀️' : '🌙';
+      document.getElementById('theme-text').innerText = isDark ? 'Light Mode' : 'Dark Mode';
+    }
+
+    // 4. Render Top Lead Story
+    function renderLeadStory() {
+      const topStory = articlesData.find(a => a.isTopStory) || articlesData[0];
+      const container = document.getElementById('lead-story-container');
+      
+      container.innerHTML = `
+        <div class="card" onclick="openArticleModal('${topStory.id}')">
+          <div class="card-img-wrap" style="aspect-ratio: 16 / 9;">
+            <img src="${topStory.image}" alt="${topStory.headline}">
+            <span class="badge-category">${topStory.category}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span>By ${topStory.author}</span> • 
+              <span>${topStory.timeAgo}</span> • 
+              <span>${topStory.readTime}</span>
+            </div>
+            <h2 class="card-title card-title-lg">${topStory.headline}</h2>
+            <p class="card-text">${topStory.summary}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // 5. Render Trending Sidebar
+    function renderTrendingSidebar() {
+      const list = document.getElementById('trending-list');
+      const trending = articlesData.slice(1, 4);
+      
+      list.innerHTML = trending.map(item => `
+        <div class="card" onclick="openArticleModal('${item.id}')" style="padding: 12px; flex-direction: row; gap: 12px;">
+          <img src="${item.image}" alt="${item.headline}" style="width: 80px; height: 60px; object-fit: cover; border-radius: 6px;">
+          <div style="flex: 1; min-width: 0;">
+            <span style="font-size: 10px; font-weight: 800; color: var(--accent-red); text-transform: uppercase;">${item.category}</span>
+            <h4 style="font-family: var(--font-serif); font-size: 13px; font-weight: 700; line-height: 1.3; margin-top: 2px; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;">${item.headline}</h4>
+            <span style="font-size: 10px; color: var(--text-muted);">${item.timeAgo}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 6. Render News Grid
+    function renderNewsGrid() {
+      const grid = document.getElementById('news-grid');
+      const filtered = activeCategory === 'All' 
+        ? articlesData 
+        : articlesData.filter(a => a.category.toLowerCase() === activeCategory.toLowerCase());
+
+      document.getElementById('grid-title').innerText = activeCategory === 'All' 
+        ? 'Latest Global Coverage' 
+        : `${activeCategory} Desk Reports`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="color: var(--text-muted); padding: 20px;">No articles found for category "${activeCategory}".</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const isSaved = savedArticleIds.includes(item.id);
+        return `
+          <div class="card" onclick="openArticleModal('${item.id}')">
+            <div class="card-img-wrap">
+              <img src="${item.image}" alt="${item.headline}">
+              <span class="badge-category">${item.category}</span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span>${item.timeAgo}</span> • 
+                <span>${item.readTime}</span>
+              </div>
+              <h3 class="card-title">${item.headline}</h3>
+              <p class="card-text">${item.summary}</p>
+              <div style="margin-top: 12px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); padding-top: 12px;">
+                <span style="font-size: 11px; font-weight: 700; color: var(--accent-red);">Read Report →</span>
+                <button onclick="event.stopPropagation(); toggleSaveArticle('${item.id}')" style="font-size: 16px;">
+                  ${isSaved ? '🔖' : '🏷️'}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 7. Category Filter Navigation
+    function filterCategory(cat, el) {
+      activeCategory = cat;
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+      if (el) el.classList.add('active');
+      renderNewsGrid();
+    }
+
+    // 8. Open Article Reader Modal
+    function openArticleModal(id) {
+      const article = articlesData.find(a => a.id === id);
+      if (!article) return;
+
+      const isSaved = savedArticleIds.includes(article.id);
+      const modalContent = document.getElementById('article-modal-content');
+
+      modalContent.innerHTML = `
+        <span style="background-color: var(--accent-red); color: white; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 800; text-transform: uppercase;">
+          ${article.category}
+        </span>
+        <h1 style="font-family: var(--font-serif); font-size: 28px; font-weight: 900; line-height: 1.2; margin: 16px 0 8px;">
+          ${article.headline}
+        </h1>
+        <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 16px;">
+          By <strong>${article.author}</strong> • ${article.timeAgo} • ${article.readTime}
+        </div>
+
+        <img src="${article.image}" alt="${article.headline}" style="width: 100%; border-radius: 8px; max-height: 380px; object-fit: cover; margin-bottom: 16px;">
+
+        <div style="background-color: var(--bg-hover); padding: 16px; border-radius: 8px; border-left: 4px solid var(--accent-red); margin-bottom: 20px; font-weight: 600; font-size: 14px;">
+          ${article.summary}
+        </div>
+
+        <button onclick="speakArticleContent('${article.id}')" class="audio-player-btn">
+          🔊 <span id="tts-btn-text">Listen Story Audio</span>
+        </button>
+
+        <div style="font-family: var(--font-serif); font-size: 16px; line-height: 1.8; color: var(--text-main); display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px;">
+          ${article.content.map(p => `<p>${p}</p>`).join('')}
+        </div>
+
+        <div style="border-top: 1px solid var(--border-color); padding-top: 16px; display: flex; justify-content: space-between; align-items: center;">
+          <button onclick="toggleSaveArticle('${article.id}')" class="btn">
+            ${isSaved ? '🔖 Saved in Reading List' : '🏷️ Save to Read Offline'}
+          </button>
+          <button onclick="closeArticleModal()" class="btn btn-red">Done Reading</button>
+        </div>
+      `;
+
+      document.getElementById('article-modal').classList.add('active');
+    }
+
+    function closeArticleModal() {
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      document.getElementById('article-modal').classList.remove('active');
+    }
+
+    // 9. Text To Speech (TTS) Reader
+    function speakArticleContent(id) {
+      if (!('speechSynthesis' in window)) {
+        alert("Text-to-speech is not supported in this browser.");
+        return;
+      }
+
+      if (isSpeechPlaying) {
+        window.speechSynthesis.cancel();
+        isSpeechPlaying = false;
+        document.getElementById('tts-btn-text').innerText = "Listen Story Audio";
+        return;
+      }
+
+      const article = articlesData.find(a => a.id === id);
+      if (!article) return;
+
+      const textToRead = `${article.headline}. ${article.summary}. ${article.content.join(' ')}`;
+      const utterance = new SpeechSynthesisUtterance(textToRead);
+      utterance.rate = 1.0;
+
+      utterance.onend = () => {
+        isSpeechPlaying = false;
+        const btn = document.getElementById('tts-btn-text');
+        if (btn) btn.innerText = "Listen Story Audio";
+      };
+
+      window.speechSynthesis.speak(utterance);
+      isSpeechPlaying = true;
+      document.getElementById('tts-btn-text').innerText = "Stop Speech Audio ⏹";
+    }
+
+    // 10. Bookmark Persistence
+    function toggleSaveArticle(id) {
+      if (savedArticleIds.includes(id)) {
+        savedArticleIds = savedArticleIds.filter(i => i !== id);
+      } else {
+        savedArticleIds.push(id);
+      }
+      localStorage.setItem('dp_saved_articles', JSON.stringify(savedArticleIds));
+      updateSavedBadge();
+      renderNewsGrid();
+    }
+
+    function updateSavedBadge() {
+      document.getElementById('saved-count').innerText = savedArticleIds.length;
+    }
+
+    // 11. Saved Modal
+    function openSavedModal() {
+      const list = document.getElementById('saved-articles-list');
+      const savedItems = articlesData.filter(a => savedArticleIds.includes(a.id));
+
+      if (savedItems.length === 0) {
+        list.innerHTML = `<p style="color: var(--text-muted); padding: 20px; text-align: center;">No saved articles yet.</p>`;
+      } else {
+        list.innerHTML = savedItems.map(item => `
+          <div style="display: flex; gap: 12px; align-items: center; padding: 12px; border: 1px solid var(--border-color); border-radius: 8px; background-color: var(--bg-card);">
+            <img src="${item.image}" alt="${item.headline}" style="width: 60px; height: 50px; object-fit: cover; border-radius: 4px;">
+            <div style="flex: 1; min-width: 0;" onclick="closeSavedModal(); openArticleModal('${item.id}')">
+              <h4 style="font-size: 13px; font-weight: 700; cursor: pointer;">${item.headline}</h4>
+              <span style="font-size: 10px; color: var(--text-muted);">${item.category} • ${item.timeAgo}</span>
+            </div>
+            <button onclick="toggleSaveArticle('${item.id}'); openSavedModal();" style="color: var(--accent-red); font-size: 14px;">✕</button>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('saved-modal').classList.add('active');
+    }
+
+    function closeSavedModal() {
+      document.getElementById('saved-modal').classList.remove('active');
+    }
+
+    // 12. Search Modal Logic
+    function openSearchModal() {
+      document.getElementById('search-modal').classList.add('active');
+      document.getElementById('search-input').focus();
+    }
+
+    function closeSearchModal() {
+      document.getElementById('search-modal').classList.remove('active');
+    }
+
+    function handleSearch() {
+      const query = document.getElementById('search-input').value.toLowerCase().trim();
+      const resultsContainer = document.getElementById('search-results');
+
+      if (!query) {
+        resultsContainer.innerHTML = '';
+        return;
+      }
+
+      const matches = articlesData.filter(a => 
+        a.headline.toLowerCase().includes(query) ||
+        a.summary.toLowerCase().includes(query) ||
+        a.category.toLowerCase().includes(query)
+      );
+
+      if (matches.length === 0) {
+        resultsContainer.innerHTML = `<p style="font-size: 13px; color: var(--text-muted); padding: 12px;">No matching articles found for "${query}".</p>`;
+        return;
+      }
+
+      resultsContainer.innerHTML = matches.map(m => `
+        <div onclick="closeSearchModal(); openArticleModal('${m.id}')" style="padding: 10px; border: 1px solid var(--border-color); border-radius: 6px; cursor: pointer; background-color: var(--bg-hover);">
+          <span style="font-size: 10px; font-weight: 800; color: var(--accent-red); text-transform: uppercase;">${m.category}</span>
+          <h4 style="font-family: var(--font-serif); font-size: 13px; font-weight: 700;">${m.headline}</h4>
+        </div>
+      `).join('');
+    }
+
+    // 13. Fetch Live Article Simulation
+    function triggerFreshNews() {
+      const freshArticle = {
+        id: "art-" + Date.now(),
+        headline: "Automated Live Wire: Central Energy Grid Achieves Zero-Emission Target",
+        category: "Technology",
+        summary: "Real-time dispatch telemetry confirms 100% renewable grid balance across regional industrial hubs.",
+        content: [
+          "LIVE DESK — Automated power systems reached milestone efficiency metrics earlier today, seamlessly routing wind and solar storage output to high-demand manufacturing zones.",
+          "Grid operators confirmed that AI-assisted load prediction reduced transmission loss by 14% while ensuring stable voltage delivery."
+        ],
+        author: "Automated Desk",
+        timeAgo: "Just now",
+        readTime: "2 min read",
+        image: "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&q=80&w=800"
+      };
+
+      articlesData.unshift(freshArticle);
+      renderNewsGrid();
+      openArticleModal(freshArticle.id);
+    }
+
+    // 14. Newsletter Handler
+    function subscribeNewsletter(e) {
+      e.preventDefault();
+      const email = document.getElementById('newsletter-email').value;
+      if (email) {
+        alert(`Thank you for subscribing (${email})! Welcome to The Daily Pulse Morning Briefing.`);
+        document.getElementById('newsletter-email').value = '';
+      }
+    }
+  </script>
+</body>
+</html>
